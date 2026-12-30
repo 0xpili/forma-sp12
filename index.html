@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dfded9">
+<title>Forma SP-12 · Sample workstation</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<h1><svg viewBox="0 0 50 38" aria-hidden="true"><path fill="#ff5421" d="M0 38 13 0h37l-3 9H20l-10 29zm14 0 9-26h23l-3 9H30l-6 17zm14 0 5-14h9l-5 14z"/></svg>FORMA</h1><b class="model">SP-12</b>
+<div class="grille"></div>
+<nav>
+<button data-icon="folder" id="project">Studio Kit <i data-icon="down"></i></button>
+<button data-icon="keyboard" id="help" title="Keyboard shortcuts & help"></button>
+<button data-icon="settings" id="settings" title="Master & settings"></button>
+</nav>
+</header>
+<div id="pads" aria-label="Sample pads"></div>
+<section id="editor">
+<div class="screen">
+<div class="row"><button id="audition" title="Preview selected sound"><strong id="num"></strong><b id="name"></b><i data-icon="play"></i></button><button data-icon="reverse" id="reverse">Reverse</button></div>
+<div id="synthPanel" hidden>
+<div id="shapes"></div><div id="piano"></div>
+<label>Attack <input id="attack" type="range" max="100"><span id="attackTime"></span></label>
+</div>
+<div class="wave"><canvas></canvas><input type="range" aria-label="Trim start" id="start" max="1000"><input type="range" aria-label="Trim end" id="end" max="1000"></div>
+<div class="row times"><span id="left"></span><span id="duration"></span><span id="right"></span></div>
+</div>
+<div id="knobs"></div>
+<div class="row load"><button id="sounds" data-icon="swing">Sounds</button><button id="synth" data-icon="keyboard" aria-pressed="false">Synth</button><button data-icon="upload" id="load">Import</button><button data-icon="mic" id="mic">Sample</button></div>
+</section>
+<section id="seq">
+<div class="row controls">
+<button data-icon="play" id="play" title="Play / stop"></button>
+<button id="rec" title="Record pad hits"><i></i></button>
+<div class="tempo"><button id="minus" title="Decrease tempo">−</button><label><input id="bpm" type="number" min="40" max="240" aria-label="Tempo"> BPM</label><button id="plus" title="Increase tempo">+</button></div>
+<button data-icon="swing" id="swing">Swing <b></b></button>
+<div class="spacer"></div>
+<button id="pattern">Pattern A <i data-icon="down"></i></button>
+<button id="undo" title="Undo" data-icon="undo"></button>
+<button id="clear" title="Clear steps" data-icon="trash"></button>
+</div>
+<div id="steps"></div>
+</section>
+</main>
+<dialog><div class="row"><h2></h2><button id="close" data-icon="close" title="Close"></button></div><div id="content"></div></dialog>
+<input type="file" id="file" accept="audio/*" hidden><input type="file" id="backup" accept=".json,.forma" hidden>
+<output role="status"></output>
+<script type="module" src="app.js"></script>
+</html>

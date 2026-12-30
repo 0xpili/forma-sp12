@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.forma
+*.wav
+*.mp3
+*.m4a
+*.mov
+*.mp4
+HANDOFF.md
+*.log
